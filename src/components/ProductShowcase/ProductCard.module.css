@@ -1,0 +1,743 @@
+/* src/components/ProductShowcase/ProductCard.module.css */
+
+/* Grid View Card */
+.productCard {
+  background: var(--white);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.productCard:hover {
+  box-shadow: var(--shadow-pink-lg);
+  transform: translateY(-5px);
+}
+
+.imageContainer {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.productCard:hover .productImage {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--gradient-rosy);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+  box-shadow: var(--shadow-pink);
+}
+
+.saleBadge {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.newBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* Quick Actions */
+.quickActions {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 3;
+  width: 90%;
+  justify-content: center;
+}
+
+.quickActionButton {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quickActionButton.active {
+  background: var(--pink-soft);
+  border-color: var(--pink-soft);
+  color: var(--white);
+}
+
+.quickActionButton:hover {
+  background: var(--pink-soft);
+  border-color: var(--pink-soft);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+/* Product Info */
+.productInfo {
+  padding: 1.5rem;
+}
+
+.productHeader {
+  margin-bottom: 0.5rem;
+}
+
+.productName {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--black);
+}
+
+.productDesigner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* Rating */
+.ratingContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.reviewCount {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  opacity: 0.7;
+}
+
+/* Color Options */
+.colorOptions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.colorDot {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.colorDot:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* Price */
+.priceContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.currentPrice {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--pink-soft);
+}
+
+.originalPrice {
+  font-size: 1rem;
+  color: var(--charcoal);
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* Add to Cart Button */
+.addToCartBtn {
+  width: 100%;
+  background: transparent;
+  border: 2px solid var(--pink-soft);
+  color: var(--pink-soft);
+  padding: 0.75rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.addToCartBtn i {
+  transition: transform 0.3s ease;
+}
+
+.addToCartBtn:hover {
+  background: var(--pink-soft);
+  color: var(--white);
+}
+
+.addToCartBtn:hover i {
+  transform: translateX(5px);
+}
+
+/* List View Card */
+.listCard {
+  display: flex;
+  background: var(--white);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.listCard:hover {
+  box-shadow: var(--shadow-pink-lg);
+  transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+  .listCard {
+    flex-direction: column;
+  }
+}
+
+.listImageWrapper {
+  position: relative;
+  width: 300px;
+  min-width: 300px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .listImageWrapper {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+.listImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.listCard:hover .listImage {
+  transform: scale(1.05);
+}
+
+.listBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--gradient-rosy);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.listContent {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.listTitle {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+  color: var(--black);
+}
+
+.listDesigner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+}
+
+.wishlistButton {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--charcoal);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wishlistButton.active {
+  color: var(--pink-soft);
+}
+
+.wishlistButton:hover {
+  transform: scale(1.1);
+}
+
+.listRating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.listDescription {
+  color: var(--charcoal);
+  opacity: 0.8;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.listColors {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.listSizes {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sizeButton {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: transparent;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sizeButton:hover,
+.sizeButton.active {
+  background: var(--pink-soft);
+  border-color: var(--pink-soft);
+  color: var(--white);
+}
+
+.listFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.listPrice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.discount {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold);
+  padding: 0.25rem 0.75rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.addToCartButton {
+  background: transparent;
+  border: 2px solid var(--pink-soft);
+  color: var(--pink-soft);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.addToCartButton i {
+  transition: transform 0.3s ease;
+}
+
+.addToCartButton:hover {
+  background: var(--pink-soft);
+  color: var(--white);
+}
+
+.addToCartButton:hover i {
+  transform: translateX(5px);
+}
+
+/* Quick View Modal */
+.quickViewOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.quickViewModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 1000px;
+  max-height: 90vh;
+  background: var(--white);
+  border-radius: 30px;
+  overflow: hidden;
+  z-index: 10000;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--charcoal);
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 10001;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: var(--pink-soft);
+  color: var(--white);
+  transform: rotate(90deg);
+}
+
+.quickViewContent {
+  display: flex;
+  height: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .quickViewContent {
+    flex-direction: column;
+  }
+}
+
+.quickViewImage {
+  flex: 1;
+  min-height: 500px;
+  background: var(--off-white);
+}
+
+.quickViewImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quickViewDetails {
+  flex: 1;
+  padding: 3rem;
+  overflow-y: auto;
+}
+
+.quickViewDetails h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+}
+
+.quickViewDesigner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--gold-dark);
+  margin-bottom: 1rem;
+}
+
+.quickViewRating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quickViewRating .stars {
+  display: flex;
+  gap: 2px;
+}
+
+.quickViewRating span {
+  color: var(--charcoal);
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+.quickViewDescription {
+  color: var(--charcoal);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.quickViewColors,
+.quickViewSizes {
+  margin-bottom: 2rem;
+}
+
+.quickViewColors h4,
+.quickViewSizes h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--black);
+}
+
+.quickViewColors .colorOptions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quickViewColors .colorDot {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.quickViewSizes .sizeOptions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quickViewSizes .sizeButton {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: transparent;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quickViewSizes .sizeButton:hover,
+.quickViewSizes .sizeButton.active {
+  background: var(--pink-soft);
+  border-color: var(--pink-soft);
+  color: var(--white);
+}
+
+.quickViewPrice {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quickViewPrice .currentPrice {
+  font-size: 2rem;
+}
+
+.quickViewPrice .originalPrice {
+  font-size: 1.3rem;
+}
+
+.quickViewAddButton {
+  width: 100%;
+  background: var(--gradient-rosy);
+  border: none;
+  color: var(--white);
+  padding: 1rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.quickViewAddButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pink-lg);
+}
+
+.quickViewAddButton i {
+  transition: transform 0.3s ease;
+}
+
+.quickViewAddButton:hover i {
+  transform: translateX(5px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quickViewImage {
+    min-height: 300px;
+  }
+  
+  .quickViewDetails {
+    padding: 1.5rem;
+  }
+  
+  .quickViewDetails h2 {
+    font-size: 1.5rem;
+  }
+  
+  .listContent {
+    padding: 1.5rem;
+  }
+  
+  .listTitle {
+    font-size: 1.3rem;
+  }
+  
+  .listFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .addToCartButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .productInfo {
+    padding: 1rem;
+  }
+  
+  .productName {
+    font-size: 1.1rem;
+  }
+  
+  .currentPrice {
+    font-size: 1.1rem;
+  }
+  
+  .quickViewModal {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .quickViewImage {
+    min-height: 250px;
+  }
+  
+  .quickViewDetails {
+    padding: 1rem;
+  }
+  
+  .quickViewPrice .currentPrice {
+    font-size: 1.5rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .quickActions,
+  .addToCartBtn,
+  .addToCartButton,
+  .wishlistButton,
+  .quickViewOverlay,
+  .quickViewModal {
+    display: none !important;
+  }
+  
+  .productCard,
+  .listCard {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

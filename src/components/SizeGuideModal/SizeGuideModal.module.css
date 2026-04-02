@@ -1,0 +1,496 @@
+/* components/SizeGuideModal/SizeGuideModal.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  position: fixed;
+  top: 15%;
+  left: 15%;
+  right: 15%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: 1001;
+  box-shadow: 0 30px 60px rgba(255, 20, 147, 0.2);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.modal::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: #ffe5f0;
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ff1493, #ffd700);
+  border-radius: 10px;
+}
+
+.header {
+  padding: 24px 30px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: white;
+  border-radius: 24px 24px 0 0;
+  z-index: 2;
+}
+
+.header h2 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #1a0f1a;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.header h2 i {
+  color: #ff1493;
+  font-size: 2rem;
+  background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 215, 0, 0.1));
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(255, 20, 147, 0.1);
+  border-radius: 50%;
+  color: #ff1493;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.closeBtn:hover {
+  background: #ff1493;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.content {
+  padding: 30px;
+}
+
+/* Size Chart Introduction */
+.sizeIntro {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed rgba(255, 215, 0, 0.3);
+}
+
+.sizeIntro h3 {
+  font-size: 1.3rem;
+  color: #1a0f1a;
+  margin-bottom: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+.sizeIntro p {
+  color: #5a4a5a;
+  font-size: 0.95rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Measurement Tips */
+.measurementTips {
+  background: linear-gradient(135deg, rgba(255, 20, 147, 0.03), rgba(255, 215, 0, 0.03));
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.tipTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a0f1a;
+  margin-bottom: 15px;
+}
+
+.tipTitle i {
+  color: #ffd700;
+}
+
+.tipsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(255, 20, 147, 0.05);
+}
+
+.tip i {
+  font-size: 1.2rem;
+  color: #ff1493;
+  background: rgba(255, 20, 147, 0.1);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.tip span {
+  font-size: 0.85rem;
+  color: #1a0f1a;
+}
+
+/* Size Chart Table */
+.sizeChart {
+  margin-bottom: 30px;
+}
+
+.chartTitle {
+  font-size: 1.2rem;
+  color: #1a0f1a;
+  margin-bottom: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(255, 20, 147, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.table th {
+  background: linear-gradient(135deg, #ff1493, #ffd700);
+  color: white;
+  font-weight: 500;
+  padding: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+  color: #1a0f1a;
+  font-size: 0.9rem;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 20, 147, 0.02);
+}
+
+.table td:first-child {
+  font-weight: 600;
+  color: #ff1493;
+  background: rgba(255, 20, 147, 0.02);
+}
+
+/* Fit Guide */
+.fitGuide {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, #1a0f1a 0%, #2a1a2a 100%);
+  border-radius: 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.fitGuide::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.fitGuide::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 20, 147, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.fitGuide h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.fitGuide h4 i {
+  color: #ffd700;
+}
+
+.fitTypes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.fitType {
+  text-align: center;
+}
+
+.fitType span {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.fitBar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+
+.fitFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff1493, #ffd700);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.fitType small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* International Sizes */
+.intSizes {
+  margin-bottom: 30px;
+}
+
+.intSizes h4 {
+  font-size: 1.1rem;
+  color: #1a0f1a;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intSizes h4 i {
+  color: #ffd700;
+}
+
+.intGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.intCard {
+  background: white;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.intCard:hover {
+  transform: translateY(-2px);
+  border-color: #ffd700;
+  box-shadow: 0 5px 15px rgba(255, 20, 147, 0.1);
+}
+
+.intCard .size {
+  display: block;
+  font-weight: 600;
+  color: #ff1493;
+  margin-bottom: 4px;
+}
+
+.intCard .label {
+  font-size: 0.75rem;
+  color: #5a4a5a;
+  opacity: 0.8;
+}
+
+/* How to Measure */
+.howToMeasure {
+  background: rgba(255, 20, 147, 0.02);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.howToMeasure h4 {
+  font-size: 1.1rem;
+  color: #1a0f1a;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.howToMeasure h4 i {
+  color: #ffd700;
+}
+
+.measureSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  text-align: center;
+}
+
+.stepIcon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 215, 0, 0.1));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.stepIcon i {
+  font-size: 1.5rem;
+  color: #ff1493;
+}
+
+.step h5 {
+  font-size: 0.95rem;
+  color: #1a0f1a;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.step p {
+  font-size: 0.8rem;
+  color: #5a4a5a;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .header h2 {
+    font-size: 1.5rem;
+  }
+
+  .tipsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fitTypes {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .intGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .measureSteps {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .table {
+    font-size: 0.8rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 5px;
+  }
+}
+
+@media (max-width: 576px) {
+  .header {
+    padding: 20px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .intGrid {
+    grid-template-columns: 1fr;
+  }
+}
